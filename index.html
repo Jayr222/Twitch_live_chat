@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Twitch Chat Widget</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="chat-container">
+    <form id="login-form">
+      <input type="text" id="channel-input" placeholder="Enter Twitch channel..." />
+      <button type="submit" id="connect-btn">Connect</button>
+    </form>
+
+    <!-- 🧩 Settings Panel -->
+    <div id="settings-panel">
+      <label>
+        <input type="checkbox" id="toggle-theme" />
+        🌗 Light Mode
+      </label>
+
+      <label>
+        <input type="checkbox" id="filter-toggle" checked />
+        🧹 Filter Messages
+      </label>
+
+      <label>
+        <input type="checkbox" id="sound-toggle" checked />
+        🔊 Sound
+      </label>
+
+      <label>
+        <input type="checkbox" id="badge-toggle" checked />
+        🎖️ Show Badges
+      </label>
+
+      <label>
+        <input type="checkbox" id="emote-toggle" checked />
+        😄 Show Emotes
+      </label>
+    </div>
+
+    <!-- 💬 Chat Widget -->
+    <div id="chat-widget">
+      <!-- Messages will be appended here -->
+    </div>
+
+    <div id="typing-indicator" style="display: none;">
+      Someone is typing<span class="dot">.</span><span class="dot">.</span><span class="dot">.</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

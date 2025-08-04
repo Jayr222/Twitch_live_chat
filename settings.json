@@ -1,0 +1,14 @@
+{
+  "colors": {
+    "broadcaster": "#e91e63",
+    "mod": "#4caf50",
+    "vip": "#9c27b0",
+    "sub": "#2196f3",
+    "default": "#ffffff"
+  },
+  "customAvatars": {
+    "mod": "https://example.com/custom-mod.png",
+    "vip": "https://example.com/custom-vip.png",
+    "default": "https://example.com/default.png"
+  }
+}

@@ -1,0 +1,166 @@
+:root {
+  --bg-dark: #0e0e10;
+  --bg-light: #f9f9f9;
+  --text-dark: #f9f9f9;
+  --text-light: #0e0e10;
+  --accent-mod: #1e90ff;
+  --accent-vip: #ff69b4;
+  --accent-sub: #00ffae;
+  --accent-default: #aaaaaa;
+  --accent-tip: #ffd700;
+  --accent-cheer: #ff4500;
+  --accent-highlight: #00bfff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+  transition: background 0.3s, color 0.3s;
+}
+
+#chat-container {
+  max-width: 800px;
+  margin: auto;
+  padding: 1rem;
+}
+
+#login-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+#login-form input,
+#login-form button,
+.settings-toggle {
+  padding: 0.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+#connect-btn {
+  background-color: var(--accent-sub);
+  color: black;
+  cursor: pointer;
+}
+
+.settings-toggle {
+  background-color: var(--accent-default);
+  color: black;
+  cursor: pointer;
+  margin: 0.25rem 0;
+}
+
+#chat-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.chat-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 8px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chat-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.chat-avatar.hidden {
+  display: none;
+}
+
+.chat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-username {
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.chat-message-content {
+  font-size: 0.9rem;
+  word-wrap: break-word;
+}
+
+[data-role="mod"] .chat-username {
+  color: var(--accent-mod);
+}
+
+[data-role="vip"] .chat-username {
+  color: var(--accent-vip);
+}
+
+[data-role="sub"] .chat-username {
+  color: var(--accent-sub);
+}
+
+[data-role="default"] .chat-username {
+  color: var(--accent-default);
+}
+
+[data-event="tip"] .chat-message-content {
+  color: var(--accent-tip);
+}
+
+[data-event="cheer"] .chat-message-content {
+  color: var(--accent-cheer);
+}
+
+[data-highlight="true"] {
+  background-color: var(--accent-highlight);
+  color: black;
+}
+
+#typing-indicator {
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.dot {
+  animation: blink 1s infinite;
+  display: inline-block;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+body.light-mode {
+  background-color: var(--bg-light);
+  color: var(--text-light);
+}
+
+body.light-mode #chat-widget {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .settings-toggle {
+  background-color: var(--accent-default);
+  color: black;
+}
